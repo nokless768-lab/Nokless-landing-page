@@ -4,7 +4,9 @@ import SiteFooter from '../components/SiteFooter.jsx'
 import Logo from '../components/Logo.jsx'
 import SmartLink from '../components/SmartLink.jsx'
 import BrandShowcase from '../components/BrandShowcase.jsx'
-import GateDemo from '../components/GateDemo.jsx'
+import GatePhone from '../components/GatePhone.jsx'
+import Spaces from '../components/Spaces.jsx'
+import Unbuy from '../components/Unbuy.jsx'
 import { useRevealAll } from '../lib/useSiteFx.js'
 
 const why = [
@@ -14,13 +16,6 @@ const why = [
   ['Digital records', 'Keep organized visitor and check-in/check-out information.'],
   ['Scalable', 'Designed for individual properties and growing organizations with multiple locations.'],
   ['Controlled access', 'Give authorized users tools to manage access according to your operational process.'],
-]
-
-const solutions = [
-  { name: 'Hotels', body: 'Create a more organized digital visitor and guest-access workflow.', points: ['Guest and visitor management', 'Digital check-in/check-out workflows', 'Visitor activity visibility', 'Multiple access points'] },
-  { name: 'Estates', body: 'Give residential communities a digital layer for visitor management.', points: ['Resident visitor requests', 'Digital visitor records', 'Estate administration dashboard', 'Better gate communication workflows'] },
-  { name: 'Hospitals', body: 'Support structured visitor management around sensitive facilities and departments.', points: ['Visitor identification workflows', 'Digital visitor records', 'Department or access-point management', 'Support for security teams'] },
-  { name: 'Companies', body: 'Modernize workplace visitor management and reception workflows.', points: ['Client and visitor management', 'Host notifications', 'Organization dashboard', 'Digital visitor records'] },
 ]
 
 const dashboardItems = ['Properties', 'Visitors', 'Users & permissions', 'Check-in/out', 'Activity', 'Reports']
@@ -61,16 +56,18 @@ export default function Home() {
           <img className="hero-mark" data-parallax="0.12" src="/nokless-mark.png" alt="" aria-hidden="true" />
           <div className="container hero-grid">
             <div className="hero-copy">
-              <h1><span className="line"><span>Smarter Access.</span></span> <span className="line"><span>Safer Spaces.</span></span></h1>
-              <p className="hero-lede">Nokless helps homes, businesses, estates, hotels, hospitals and organizations manage visitors, communication and access through one digital platform.</p>
+              <h1><span className="line"><span>Your gate,</span></span> <span className="line"><span>in your pocket.</span></span></h1>
+              <p className="hero-lede">Approve visitors, talk to whoever is at the door and keep a record of every visit from your phone. No intercom, no readers, no wiring.</p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#download">Get started</a>
                 <a className="text-link" href="#why-nokless">Why Nokless</a>
               </div>
             </div>
-            <GateDemo />
+            <GatePhone />
           </div>
         </section>
+
+        <Unbuy />
 
         <section className="section" id="why-nokless">
           <div className="container split">
@@ -84,26 +81,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section band" id="solutions">
-          <div className="container">
-            <div className="section-head rv">
-              <h2>Built for different spaces.</h2>
-              <p className="lede">Use Nokless across residential, commercial and institutional environments.</p>
-            </div>
-            <div className="solutions">
-              {solutions.map((item, i) => (
-                <article className="solution-row rv" style={{ '--d': `${i * 70}ms` }} key={item.name}>
-                  <h3>{item.name}</h3>
-                  <div>
-                    <p>{item.body}</p>
-                    <ul className="plain-list">{item.points.map((point) => <li key={point}>{point}</li>)}</ul>
-                  </div>
-                  <SmartLink className="text-link" href={`/solutions/${item.name.toLowerCase()}`} aria-label={`Nokless for ${item.name}`}>Nokless for {item.name}</SmartLink>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+        <Spaces />
 
         <section className="section" id="dashboard">
           <div className="container">
