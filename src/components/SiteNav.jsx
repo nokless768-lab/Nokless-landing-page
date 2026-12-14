@@ -1,38 +1,36 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import Logo from './Logo.jsx'
 import SmartLink from './SmartLink.jsx'
 
 const LINKS = [
   { href: '/#why-nokless', label: 'Why Nokless' },
-  { href: '/#solutions', label: 'Solutions' },
+  { href: '/#solutions', label: 'Spaces' },
   { href: '/#about', label: 'About' },
   { href: '/blog', label: 'Blog' },
   { href: '/#pricing', label: 'Pricing' },
 ]
 const SECTION_IDS = ['why-nokless', 'solutions', 'about', 'pricing']
 
+// A floating dock: it collapses to the mark and one button while you scroll,
+// opens back up when you reach for it, and a highlight follows the pointer.
 export default function SiteNav() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState('')
+  const [glow, setGlow] = useState({ x: 0, w: 0 })
   const { pathname } = useLocation()
+  const links = useRef(null)
 
-  // One scroll handler drives: the condensed header, the reading-progress line,
-  // the highlighted nav link, and the slow drift of the brand marks.
   useEffect(() => {
-    const root = document.documentElement
     let frame = 0
     const update = () => {
       frame = 0
-      const y = window.scrollY
-      const max = root.scrollHeight - window.innerHeight
-      setScrolled(y > 8)
-      root.style.setProperty('--progress', max > 0 ? Math.min(y / max, 1).toFixed(4) : 0)
+      setScrolled(window.scrollY > 40)
       if (pathname.startsWith('/blog')) setActive('/blog')
       else if (pathname === '/') {
         let current = ''
-        for (const id of SECTION_IDS) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= 160) current = `/#${id}` }
+        for (const id of SECTION_IDS) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= 200) current = `/#${id}` }
         setActive(current)
       } else setActive('')
       document.querySelectorAll('[data-parallax]').forEach((el) => {
@@ -48,23 +46,22 @@ export default function SiteNav() {
     return () => { window.removeEventListener('scroll', request); window.removeEventListener('resize', request); cancelAnimationFrame(frame) }
   }, [pathname])
 
+  const follow = (e) => setGlow({ x: e.currentTarget.offsetLeft, w: e.currentTarget.offsetWidth })
+
   return <>
     <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
-      <div className="container site-nav">
-        <SmartLink href="/" onClick={() => setOpen(false)} aria-label="Nokless home"><Logo /></SmartLink>
-        <nav className="desktop-nav" aria-label="Main">{LINKS.map((link) => <SmartLink href={link.href} key={link.href} className={active === link.href ? 'is-active' : ''} aria-current={active === link.href ? 'true' : undefined}>{link.label}</SmartLink>)}</nav>
-        <div className="nav-actions">
-          <span className="auth-disabled" aria-disabled="true" title="Coming soon">Sign in</span>
-          <span className="auth-disabled" aria-disabled="true" title="Coming soon">Sign up</span>
-          <SmartLink className="button button-primary button-sm" href="/#download">Get started</SmartLink>
-        </div>
-        <button type="button" className="menu-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu">{open ? 'Close' : 'Menu'}</button>
+      <div className="dock">
+        <SmartLink href="/" onClick={() => setOpen(false)} aria-label="Nokless home"><Logo on="dark" /></SmartLink>
+        <nav className="dock-links" aria-label="Main" ref={links} onMouseLeave={() => setGlow((g) => ({ ...g, w: 0 }))}>
+          <span className="dock-glow" aria-hidden="true" style={{ transform: `translateX(${glow.x}px)`, width: glow.w, opacity: glow.w ? 1 : 0 }} />
+          {LINKS.map((l) => <SmartLink href={l.href} key={l.href} onMouseEnter={follow} onFocus={follow} className={active === l.href ? 'is-active' : ''} aria-current={active === l.href ? 'true' : undefined}>{l.label}</SmartLink>)}
+        </nav>
+        <SmartLink className="dock-cta" href="/#download" onClick={() => setOpen(false)}>Get started</SmartLink>
+        <button type="button" className="dock-menu" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="dock-sheet" aria-label="Menu"><span /><span /></button>
       </div>
-      {open && <div className="mobile-menu" id="mobile-menu"><div className="container">
-        {LINKS.map((link) => <SmartLink href={link.href} onClick={() => setOpen(false)} key={link.href}>{link.label}</SmartLink>)}
-        <span className="auth-disabled">Sign in and sign up are coming soon</span>
-        <SmartLink className="button button-primary" href="/#download" onClick={() => setOpen(false)}>Get started</SmartLink>
-      </div></div>}
+      {open && <nav className="dock-sheet" id="dock-sheet" aria-label="Menu">
+        {LINKS.map((l) => <SmartLink href={l.href} onClick={() => setOpen(false)} key={l.href}>{l.label}</SmartLink>)}
+      </nav>}
     </header>
     <div id="top" />
   </>

@@ -1,5 +1,6 @@
 import Logo from './Logo.jsx'
-import { contact } from '../lib/contact.js'
+import SocialIcon from './SocialIcon.jsx'
+import { contact, socials } from '../lib/contact.js'
 import SmartLink from './SmartLink.jsx'
 
 export default function SiteFooter() {
@@ -14,6 +15,7 @@ export default function SiteFooter() {
             <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
             {contact.phone && <li><a href={`tel:${contact.phone.replace(/[^+\d]/g, '')}`}>{contact.phone}</a></li>}
           </ul>
+          <div className="footer-social">{socials.map((s) => <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Nokless on ${s.name}`}><SocialIcon name={s.name} size={20} /></a>)}</div>
         </div>
         <nav className="footer-links" aria-label="Footer">
           <div><h2>Company</h2><SmartLink href="/#about">About us</SmartLink><SmartLink href="/#why-nokless">Why Nokless</SmartLink><a href={`mailto:${contact.email}`}>Contact</a><SmartLink href="/#download">Get the app</SmartLink></div>

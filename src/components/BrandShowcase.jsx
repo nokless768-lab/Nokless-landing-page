@@ -8,15 +8,10 @@ export default function BrandShowcase() {
       </div>
       <div className="container">
        <div className="brand-frame rv">
-        <img
-          className="brand-photo"
-          src="/nokless-mockup.jpg"
-          srcSet="/nokless-mockup-sm.jpg 900w, /nokless-mockup.jpg 1800w"
-          sizes="(max-width: 900px) 100vw, 1180px"
-          width="1800" height="1344"
-          alt="Nokless logo and tagline “Redefining Access & Security” on an office wall"
-          loading="lazy"
-        />
+        <picture>
+          <source type="image/webp" srcSet="/nokless-mockup-sm.webp 900w, /nokless-mockup.webp 1800w" sizes="(max-width: 900px) 100vw, 1180px" />
+          <img className="brand-photo" src="/nokless-mockup-sm.jpg" width="1800" height="1344" alt="Nokless logo and tagline “Redefining Access & Security” on an office wall" loading="lazy" decoding="async" />
+        </picture>
        </div>
       </div>
     </section>

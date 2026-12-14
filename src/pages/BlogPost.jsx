@@ -21,8 +21,8 @@ export default function BlogPost() {
           <div className="blog-meta article-meta"><span>{post.tag}</span><span>{post.date} · {post.read}</span></div>
           <h1 className="page-title">{post.title}</h1>
           <p className="article-lede">{post.description}</p>
-          {post.cover && <img className="post-cover" src={post.cover} alt="" />}
-          {post.body.map((b, i) => b.type === 'img' ? <img className="post-img" key={i} src={b.src} alt="" /> : b.type === 'h' ? <h2 key={i}>{b.text}</h2> : <section key={i}><p>{b.text}</p></section>)}
+          {post.cover && <img loading="lazy" decoding="async" className="post-cover" src={post.cover} alt="" />}
+          {post.body.map((b, i) => b.type === 'img' ? <img loading="lazy" decoding="async" className="post-img" key={i} src={b.src} alt="" /> : b.type === 'h' ? <h2 key={i}>{b.text}</h2> : <section key={i}><p>{b.text}</p></section>)}
           <WaitlistCTA />
         </div></article>
         {more.length > 0 && <section className="section blog-section"><div className="container"><h2 className="related-title">More from the Blog</h2><div className="blog-grid">{more.map((p) => <PostCard key={p.slug} post={p} />)}</div></div></section>}

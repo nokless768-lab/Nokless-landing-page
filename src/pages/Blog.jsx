@@ -22,7 +22,7 @@ export default function Blog() {
 export function PostCard({ post }) {
   return (
     <article className="blog-card">
-      <Link to={`/blog/${post.slug}`} className="blog-art">{post.cover ? <img src={post.cover} alt="" /> : <span>{post.tag}</span>}</Link>
+      <Link to={`/blog/${post.slug}`} className="blog-art">{post.cover ? <img loading="lazy" decoding="async" src={post.cover} alt="" /> : <span>{post.tag}</span>}</Link>
       <div className="blog-meta"><span>{post.tag}</span><span>{post.date}</span></div>
       <h3><Link to={`/blog/${post.slug}`}>{post.title}</Link></h3>
       <p>{post.description}</p>

@@ -19,8 +19,8 @@ export default {
         danger: "#EF4444",
       },
       fontFamily: {
-        display: ["'Red Hat Display'", "sans-serif"],
-        body: ["'Red Hat Text'", "sans-serif"],
+        display: ["'Bricolage Grotesque'", "sans-serif"],
+        body: ["'Instrument Sans'", "sans-serif"],
         mono: ["ui-monospace", "monospace"],
       },
       keyframes: {
