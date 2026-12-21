@@ -2,47 +2,24 @@ import { useState } from 'react'
 import SiteNav from '../components/SiteNav.jsx'
 import SiteFooter from '../components/SiteFooter.jsx'
 import Logo from '../components/Logo.jsx'
-import SmartLink from '../components/SmartLink.jsx'
-import BrandShowcase from '../components/BrandShowcase.jsx'
-import GatePhone from '../components/GatePhone.jsx'
-import Missing from '../components/Missing.jsx'
+import HeroPhones from '../components/HeroPhones.jsx'
+import PocketGate from '../components/PocketGate.jsx'
 import Social from '../components/Social.jsx'
-import Spaces from '../components/Spaces.jsx'
-import Unbuy from '../components/Unbuy.jsx'
+import HowItWorks from '../components/HowItWorks.jsx'
+import Features from '../components/Features.jsx'
+import WhoFor from '../components/WhoFor.jsx'
+import Safety from '../components/Safety.jsx'
+import Beyond from '../components/Beyond.jsx'
+import Pricing from '../components/Pricing.jsx'
+import Faq from '../components/Faq.jsx'
+import Reveal from '../components/Reveal.jsx'
+import PhoneFrame from '../components/PhoneFrame.jsx'
 import { useRevealAll } from '../lib/useSiteFx.js'
 
-const why = [
-  ['Hardware-free', 'Reduce dependence on traditional intercom and access hardware installations.'],
-  ['Easy deployment', 'Introduce a digital access workflow without building a complicated physical infrastructure.'],
-  ['Remote management', 'Manage visitor requests and property activity from wherever you are.'],
-  ['Digital records', 'Keep organized visitor and check-in/check-out information.'],
-  ['Scalable', 'Designed for individual properties and growing organizations with multiple locations.'],
-  ['Controlled access', 'Give authorized users tools to manage access according to your operational process.'],
-]
-
-const dashboardItems = ['Properties', 'Visitors', 'Users & permissions', 'Check-in/out', 'Activity', 'Reports']
-const visitors = [
-  ['Tunde Adeyemi', 'Flat 4B', 'Main gate', 'Approved'],
-  ['Amaka Obi', 'Reception', 'Side gate', 'Checked in'],
-  ['Kunle Balogun', 'Flat 12', 'Main gate', 'Checked in'],
-  ['Ngozi Eze', 'Reception', 'Lobby', 'Checked out'],
-]
-
-const approach = ['Reduce unnecessary hardware', 'Simplify access', 'Make everyday interactions safer and more connected through software']
-const ecosystem = ['Businesses', 'Property managers', 'Artisans', 'Technicians', 'Students', 'Small business owners']
-
-const faqs = [
-  ['What is Nokless?', 'Nokless is a hardware-free access management platform that helps homes, businesses, estates, hotels, hospitals and organizations manage visitors, communication and access through one digital platform.'],
-  ['Do I need to install hardware?', 'No. Nokless is a software-first platform, so you can introduce a digital access workflow without a complicated physical installation.'],
-  ['Who is Nokless for?', 'Individual properties and growing organizations with multiple locations, including homes, estates, hotels, hospitals and companies.'],
-  ['Can Nokless help find missing persons or vehicles?', 'Yes, it can help, as long as the missing person or vehicle has been registered on the app. We can help, but not 100% guarantee. If someone is missing or a vehicle is stolen, you can as well report to the police while we also help with the search.'],
-  ['How will pricing work?', 'The product is being shaped around two simple models: flexible usage-based access for lighter needs and a predictable subscription for teams or organizations with recurring volume. Final plan details will be announced soon.'],
-]
 
 export default function Home() {
   const [email, setEmail] = useState('')
   const [subscribed, setSubscribed] = useState(false)
-  const [openFaq, setOpenFaq] = useState(0)
   useRevealAll()
 
   function handleNewsletter(event) {
@@ -56,135 +33,48 @@ export default function Home() {
 
       <main>
         <section className="hero">
-          <div className="container hero-grid">
-            <div className="hero-copy">
-              <h1><span className="line"><span>Your gate,</span></span> <span className="line"><span>in your pocket.</span></span></h1>
-              <p className="hero-lede">Approve visitors, talk to whoever is at the door and keep a record of every visit from your phone. No intercom, no readers, no wiring.</p>
-              <div className="hero-actions">
-                <a className="button button-primary" href="#download">Get started</a>
-                <a className="text-link" href="#why-nokless">Why Nokless</a>
-              </div>
+          <div className="container hero-center">
+            <h1><span className="line"><span>Nobody Gets In</span></span> <span className="line"><span>Unless You Say So<span className="stop">.</span></span></span></h1>
+            <p className="hero-lede">See who’s at your gate and let them in or turn them away, right from your phone.</p>
+            <div className="hero-actions">
+              <a className="play-btn" href="#download" aria-label="Get Nokless on Google Play">
+                <svg viewBox="0 0 24 26" width="22" height="24" aria-hidden="true"><path d="M1.2.6 13.6 13 1.2 25.4A1.700 1.700 0 0 1 .5 24V2c0-.6.3-1.100.7-1.400Z" fill="#00d7fe"/><path d="m17.800 8.800-4.200 4.200 4.200 4.200 5-2.800c1.400-.8 1.400-2 0-2.800Z" fill="#ffce00"/><path d="M13.600 13 1.200 25.400c.5.400 1.200.400 2-.1l14.600-8.300Z" fill="#ff3a44"/><path d="M13.600 13 17.800 8.800 3.200.6C2.400.1 1.700.1 1.200.6Z" fill="#00f076"/></svg>
+                <span><small>Get it on</small>Google Play</span>
+              </a>
+              <a className="ghost-btn" href="#why-nokless">See how it works <span className="ghost-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></span></a>
             </div>
-            <GatePhone />
           </div>
+          <HeroPhones />
         </section>
 
-        <Unbuy />
+        <Features />
 
-        <section className="section" id="why-nokless">
-          <div className="container split">
-            <div className="split-head">
-              <h2>Access management without unnecessary complexity.</h2>
-              <p className="lede">Designed as a software-first platform for modern properties and organizations.</p>
-            </div>
-            <dl className="ruled">
-              {why.map(([title, body], i) => <div className="ruled-row rv" style={{ '--d': `${i * 60}ms` }} key={title}><dt>{title}</dt><dd>{body}</dd></div>)}
-            </dl>
-          </div>
-        </section>
+        <HowItWorks />
 
-        <Spaces />
+        <WhoFor />
 
-        <Missing />
+        <PocketGate />
 
-        <section className="section" id="dashboard">
-          <div className="container">
-            <div className="section-head rv">
-              <h2>One dashboard. More visibility.</h2>
-              <p className="lede">Give administrators a centralized place to manage properties, visitors, users, access points and activity.</p>
-            </div>
-            <div className="dash rv">
-              <ul className="dash-nav" aria-label="Dashboard sections">
-                {dashboardItems.map((item) => <li key={item} aria-current={item === 'Visitors' ? 'page' : undefined}>{item}</li>)}
-              </ul>
-              <div className="dash-main">
-                <table>
-                  <thead><tr><th scope="col">Visitor</th><th scope="col">Visiting</th><th scope="col">Access point</th><th scope="col">Status</th></tr></thead>
-                  <tbody>{visitors.map(([who, host, point, status]) => <tr key={who}><td>{who}</td><td>{host}</td><td>{point}</td><td className={status === 'Approved' ? 'is-ok' : ''}>{status}</td></tr>)}</tbody>
-                </table>
-                <p className="demo-note">Sample data</p>
-              </div>
-            </div>
-          </div>
-        </section>
+        <Safety />
 
-        <BrandShowcase />
+        <Beyond />
 
-        <section className="section" id="about">
-          <div className="container about-grid">
-            <div>
-              <h2>Smarter, simpler, more accessible access.</h2>
-              <div className="about-copy rv">
-                <p><strong>Nokless Technologies Limited</strong> is a technology company building smarter, simpler, and more accessible ways for people and organizations to manage access and visitor interactions.</p>
-                <p>We are developing a hardware-free access management platform designed for homes, businesses, estates, hotels, offices, and other environments where secure and convenient visitor management matters.</p>
-                <p>Nokless is designed to help hosts and organizations manage visitors, communicate with guests, keep track of visits, and improve how access is handled—all through a convenient digital experience.</p>
-              </div>
-            </div>
-            <div className="about-side">
-              <section className="rv">
-                <h3>Our approach</h3>
-                <p>Our approach is simple:</p>
-                <ol>{approach.map((a) => <li key={a}>{a}</li>)}</ol>
-              </section>
-              <section className="rv" style={{ '--d': '80ms' }}>
-                <h3>Beyond access management</h3>
-                <p>We are building a broader ecosystem that can support businesses, property managers, artisans, technicians, students, and small business owners through digital tools and services.</p>
-              </section>
-            </div>
-          </div>
-          <div className="container">
-            <p className="vision rv">Our vision is to build technology that solves real-world problems without making people’s lives more complicated.</p>
-          </div>
-        </section>
+        <Pricing />
 
-        <section className="section band" id="pricing">
-          <div className="container split">
-            <div className="split-head">
-              <h2>Simple by design. Flexible by need.</h2>
-              <p className="lede">We are shaping Nokless around two clear ways to pay, so you can start light and scale when the work grows. Final plan details are being guided by our CTO and will be announced soon.</p>
-            </div>
-            <div className="plans">
-              <article className="rv">
-                <h3>Pay as you go</h3>
-                <p>Use the access and visit tools you need, when you need them. A practical starting point for individuals and lighter usage.</p>
-                <p className="plan-note">For occasional use. Usage-based, details coming soon.</p>
-              </article>
-              <article className="rv" style={{ '--d': '80ms' }}>
-                <h3>Subscription</h3>
-                <p>Predictable access management and investigation tools for businesses with recurring visits and more people to coordinate.</p>
-                <p className="plan-note">For growing teams. Monthly, details coming soon.</p>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section className="section" id="faq">
-          <div className="container split">
-            <div className="split-head">
-              <h2>Good to know.</h2>
-              <p className="lede">Still curious? Join the newsletter and we will keep you close to the launch.</p>
-              <a href="#newsletter" className="button button-outline">Join the newsletter</a>
-            </div>
-            <div className="faq-list rv">
-              {faqs.map(([question, answer], index) => (
-                <div className={`faq-item ${openFaq === index ? 'is-open' : ''}`} key={question}>
-                  <h3><button type="button" onClick={() => setOpenFaq(openFaq === index ? -1 : index)} aria-expanded={openFaq === index} aria-controls={`faq-${index}`}><span>{question}</span><span className="faq-plus" aria-hidden="true">+</span></button></h3>
-                  {openFaq === index && <p id={`faq-${index}`}>{answer}</p>}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <Faq />
 
         <Social />
 
         <section className="download" id="download">
-          <img className="download-mark" loading="lazy" decoding="async" width="192" height="192" data-parallax="-0.09" src="/nokless-mark.webp" alt="" aria-hidden="true" />
-          <div className="container rv">
+          <Reveal className="container">
             <Logo on="dark" />
             <h2>Smarter access starts here.</h2>
             <p>Get started with Nokless and be first to experience hardware-free visitor and access management for your property or organization.</p>
-            <a className="button button-light" href="mailto:info@nokless.com?subject=Nokless app access">Request app access</a>
+            <a className="button button-light dl-btn" href="mailto:info@nokless.com?subject=Nokless app access">Request app access</a>
+          </Reveal>
+          <div className="dl-phones" aria-hidden="true">
+            <div className="dl-phone dl-a"><PhoneFrame bg="#ffffff" src="/screens/qr.png" width="400" height="1000" alt="" /></div>
+            <div className="dl-phone dl-b"><PhoneFrame bg="#ffffff" src="/screens/scan.png" width="498" height="1012" alt="" /></div>
           </div>
         </section>
 

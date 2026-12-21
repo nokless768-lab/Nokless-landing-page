@@ -1,0 +1,80 @@
+/* Hero: centred message, three real app screens below. Loaded after redesign.css. */
+.hero { padding:150px 0 0; background:radial-gradient(1100px 520px at 50% 108%, #d9d7ff 0%, rgba(217,215,255,0) 70%), linear-gradient(#f4f3ff, #fbfbfe 70%); }
+.hero-center { display:flex; flex-direction:column; align-items:center; text-align:center; }
+.hero h1 { max-width:none; margin:0 0 24px; font-weight:600; font-size:clamp(2.7rem, 5.8vw, 5.2rem); line-height:1.03; letter-spacing:-.05em; color:var(--ink); }
+.hero h1 .line { white-space:nowrap; }
+.hero h1 .line:last-of-type > span { color:var(--indigo); }
+.hero-lede { max-width:25em; margin:0 auto 36px; font-size:clamp(17px, 1.4vw, 19.5px); line-height:1.55; color:var(--muted); animation:enter .7s .25s cubic-bezier(.2,.7,.2,1) both; }
+.hero-actions { justify-content:center; gap:12px; animation:enter .7s .38s cubic-bezier(.2,.7,.2,1) both; }
+.play-btn, .ghost-btn { height:58px; border-radius:999px; transition:transform .2s cubic-bezier(.3,1.4,.5,1), box-shadow .2s, background-color .2s; }
+.play-btn { display:inline-flex; align-items:center; gap:12px; padding:0 28px 0 22px; background:#0d0e2a; color:#fff; box-shadow:0 12px 28px -12px rgba(13,14,42,.7), inset 0 1px 0 rgba(255,255,255,.12); }
+.play-btn span { display:flex; flex-direction:column; text-align:left; font:600 17px/1.1 var(--display); letter-spacing:-.01em; }
+.play-btn small { font:500 10.5px/1.3 'Instrument Sans', sans-serif; letter-spacing:.06em; text-transform:uppercase; opacity:.7; }
+.play-btn:hover { transform:translateY(-2px); box-shadow:0 18px 34px -14px rgba(13,14,42,.75), inset 0 1px 0 rgba(255,255,255,.12); }
+.ghost-btn { display:inline-flex; align-items:center; gap:14px; padding:0 8px 0 26px; background:#fff; color:var(--ink); font:600 16px var(--display); box-shadow:0 0 0 1px rgba(20,21,61,.08), 0 8px 22px -12px rgba(20,21,61,.25); }
+.ghost-arrow { display:grid; place-items:center; width:42px; height:42px; border-radius:50%; background:var(--concrete); color:var(--indigo); transition:transform .25s cubic-bezier(.3,1.4,.5,1), background-color .2s, color .2s; }
+.ghost-btn:hover { transform:translateY(-2px); box-shadow:0 0 0 1px rgba(20,21,61,.12), 0 14px 28px -14px rgba(20,21,61,.3); }
+.ghost-btn:hover .ghost-arrow { background:var(--indigo); color:#fff; transform:translateX(2px); }
+
+/* Phones: centre phone in front, two smaller phones turned in towards it, every phone fading into the page */
+.hp { --w:288px; position:relative; margin-top:28px; padding:48px 0 24px; -webkit-mask-image:linear-gradient(#000 48%, transparent 91%); mask-image:linear-gradient(#000 48%, transparent 91%); }
+.hp-glow { position:absolute; left:50%; top:10%; width:min(900px, 90%); height:70%; transform:translateX(-50%); border-radius:50%; background:radial-gradient(closest-side, rgba(59,65,225,.14), rgba(59,65,225,0)); }
+.hp-row { position:relative; display:flex; justify-content:center; align-items:flex-start; gap:calc(var(--w) * .2); perspective:1400px; }
+.hp-phone { flex:none; container-type:inline-size; }
+.hp-main { width:var(--w); z-index:2; animation:hp-up .9s .2s cubic-bezier(.2,.8,.2,1) both; }
+.hp-left, .hp-right { width:calc(var(--w) * .8); margin-top:calc(var(--w) * .16); animation:hp-up .9s .38s cubic-bezier(.2,.8,.2,1) both; }
+.hp-right { animation-delay:.48s; }
+.hp-left .pf { transform:perspective(1500px) rotateY(-30deg); } .hp-right .pf { transform:perspective(1500px) rotateY(30deg); }
+/* Depth: 20 thin metal slices stacked behind the frame make a solid body, so a turned phone shows a real edge and back */
+.pf { transform-style:preserve-3d; }
+.pf-key { transform:translateZ(-7cqw); }
+.pf-depth { position:absolute; inset:0; transform-style:preserve-3d; pointer-events:none; }
+.pf-depth i { position:absolute; inset:0; border-radius:15.5cqw; transform:translateZ(calc(var(--i) * -.83cqw)); background:linear-gradient(180deg,#9b9ea8 0%,#e9ebef 16%,#bfc2ca 38%,#f4f5f7 60%,#adb0b8 82%,#979aa4 100%); }
+.pf-depth i:last-child { background:linear-gradient(160deg,#e4e6ea,#a3a6af); box-shadow:0 46px 56px -30px rgba(20,21,61,.5); }
+.hp-left .pf, .hp-right .pf { box-shadow:none; }
+@keyframes hp-up { from { opacity:0; transform:translateY(60px); } to { opacity:1; transform:none; } }
+
+/* Frame: thin titanium rim, slim black bezel */
+.pf { position:relative; width:100%; aspect-ratio:9/19.3; padding:.9cqw; border-radius:15.5cqw; background:linear-gradient(160deg,#ffffff 0%,#d4d6dc 12%,#f4f5f7 30%,#b3b6be 55%,#eceef1 78%,#c9ccd3 100%); box-shadow:0 50px 70px -40px rgba(20,21,61,.45), 0 0 0 .5px rgba(20,21,61,.12); }
+.pf-bezel { width:100%; height:100%; padding:2.1cqw; border-radius:14.6cqw; background:#060608; box-shadow:inset 0 0 0 .5px rgba(255,255,255,.18); }
+.pf-key { position:absolute; width:1cqw; border-radius:0 2px 2px 0; background:linear-gradient(90deg,#9ea1aa,#dcdee3); }
+.pf-key-a { left:-.7cqw; top:16%; height:3.4%; border-radius:2px 0 0 2px; } .pf-key-b { left:-.7cqw; top:22.5%; height:6.4%; border-radius:2px 0 0 2px; } .pf-key-c { left:-.7cqw; top:30.5%; height:6.4%; border-radius:2px 0 0 2px; } .pf-key-d { right:-.7cqw; top:25%; height:10%; }
+.pf-screen { position:relative; height:100%; overflow:hidden; border-radius:12.6cqw; background:var(--screen-bg); padding-top:12cqw; }
+.pf-screen::after { content:''; position:absolute; inset:0; pointer-events:none; border-radius:inherit; background:linear-gradient(120deg, rgba(255,255,255,.14), rgba(255,255,255,0) 30%); }
+.pf-status { position:absolute; inset:0 0 auto; height:12cqw; display:flex; align-items:center; justify-content:space-between; padding:1cqw 8cqw 0 10.5cqw; z-index:2; color:#0c0d24; font:600 4.3cqw/1 -apple-system, 'SF Pro Text', 'Instrument Sans', sans-serif; letter-spacing:-.01em; }
+.pf-light .pf-status { color:#fff; }
+.pf-icons { display:flex; align-items:center; gap:1.4cqw; } .pf-icons svg { fill:currentColor; height:3.4cqw; width:auto; }
+.pf-island { position:absolute; z-index:3; left:50%; top:3cqw; width:30cqw; height:8.6cqw; transform:translateX(-50%); border-radius:999px; background:#000; }
+.pf-img { display:block; width:100%; height:100%; object-fit:cover; object-position:top; }
+
+@media (max-width:1100px) { .hp { --w:256px; } .hp-row { gap:calc(var(--w) * .12); } }
+@media (max-width:900px) {
+  .hero { padding-top:118px; }
+  .hero h1 { font-size:clamp(2.05rem, 8.4vw, 3.6rem); line-height:1.06; letter-spacing:-.035em; margin-bottom:16px; }
+  .hero h1 .line { white-space:normal; }
+  .hero-lede { max-width:22em; font-size:16px; margin-bottom:26px; }
+  /* Same three phones, scaled down: the side ones tucked behind the centre one */
+  .hp { --w:min(206px, 50vw); margin-top:44px; height:calc(var(--w) * 1.9); padding:0; overflow:hidden; }
+  .hp-row { display:block; height:100%; perspective:900px; }
+  .hp-phone { position:absolute; left:50%; top:0; }
+  .hp-main { margin-left:calc(var(--w) * -.5); }
+  .hp-left, .hp-right { width:calc(var(--w) * .8); margin-top:calc(var(--w) * .16); z-index:1; }
+  .hp-left { margin-left:calc(var(--w) * -.98); }
+  .hp-right { margin-left:calc(var(--w) * .18); }
+  .hp-left .pf { transform:perspective(800px) rotateY(20deg); } .hp-right .pf { transform:perspective(800px) rotateY(-20deg); }
+  /* One fade over the whole group so the side phones never show through the centre one */
+  .hp { -webkit-mask-image:linear-gradient(#000 55%, transparent 97%); mask-image:linear-gradient(#000 55%, transparent 97%); }
+  /* Nav: lighter and smaller on phones */
+  .dock { padding:6px 6px 6px 14px; }
+  .dock .brand-mark { width:24px; height:24px; } .dock .logo-text { font-size:14px; letter-spacing:.12em; }
+  .dock-cta { padding:9px 16px; font-size:14px; font-weight:500; }
+  .dock-menu { width:36px; height:36px; } .dock-menu span { left:11px; right:11px; top:14px; } .dock-menu span + span { top:20px; }
+}
+@media (max-width:520px) {
+  .hero-actions { flex-direction:column; width:100%; max-width:330px; gap:10px; }
+  .play-btn, .ghost-btn { justify-content:center; width:100%; height:54px; }
+  .play-btn span { font-size:16px; }
+  .ghost-btn { position:relative; padding:0 24px; font-size:15px; }
+  .ghost-arrow { position:absolute; right:7px; top:50%; width:40px; height:40px; margin-top:-20px; }
+}
+@media (prefers-reduced-motion:reduce) { .hp-main, .hp-left, .hp-right { animation:none; } }

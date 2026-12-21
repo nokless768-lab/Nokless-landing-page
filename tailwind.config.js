@@ -19,7 +19,7 @@ export default {
         danger: "#EF4444",
       },
       fontFamily: {
-        display: ["'Bricolage Grotesque'", "sans-serif"],
+        display: ["'Inter'", "sans-serif"],
         body: ["'Instrument Sans'", "sans-serif"],
         mono: ["ui-monospace", "monospace"],
       },
