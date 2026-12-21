@@ -22,9 +22,24 @@ export default function Home() {
   const [subscribed, setSubscribed] = useState(false)
   useRevealAll()
 
-  function handleNewsletter(event) {
+  const [status, setStatus] = useState('idle')
+  // The address is posted to the Nokless API. Set VITE_NEWSLETTER_URL at build
+  // time to the live endpoint. Until it exists the form says so honestly,
+  // rather than pretending the address was saved.
+  async function handleNewsletter(event) {
     event.preventDefault()
-    if (email.trim()) setSubscribed(true)
+    const value = email.trim()
+    const url = import.meta.env.VITE_NEWSLETTER_URL
+    if (!value) return
+    if (!url) { setStatus('error'); return }
+    setStatus('sending')
+    try {
+      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: value, source: 'landing-page' }) })
+      if (!res.ok) throw new Error(String(res.status))
+      setSubscribed(true)
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
@@ -89,8 +104,9 @@ export default function Home() {
                   <label htmlFor="email">Your email address</label>
                   <div>
                     <input id="email" type="email" required placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} />
-                    <button type="submit" className="button button-primary">Subscribe</button>
+                    <button type="submit" className="button button-primary" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Subscribe'}</button>
                   </div>
+                  {status === 'error' && <p className="form-error" role="alert">We could not add you just now. Please try again soon or email info@nokless.com.</p>}
                   <small>By subscribing, you agree to receive occasional Nokless updates.</small>
                 </form>
               )}

@@ -278,3 +278,4 @@ a.who-in:hover { transform:translateY(-6px); box-shadow:0 0 0 1px rgba(59,91,219
 .dl-a { left:12%; bottom:-30%; transform:rotate(-7deg); }
 .dl-b { right:12%; bottom:-40%; transform:rotate(7deg); }
 @media (max-width:640px) { .download { padding-top:64px; } .dl-phones { margin-top:40px; } .dl-a { left:10%; } .dl-b { right:10%; } }
+.form-error { margin:12px 0 0; color:#b42318; font-size:14.5px; }
