@@ -86,8 +86,8 @@ export default function Home() {
             <a className="button button-light dl-btn" href="mailto:info@nokless.com?subject=Nokless app access">Request app access</a>
           </Reveal>
           <div className="dl-phones" aria-hidden="true">
-            <div className="dl-phone dl-a"><PhoneFrame bg="#ffffff" src="/screens/qr.png" width="400" height="1000" alt="" /></div>
-            <div className="dl-phone dl-b"><PhoneFrame bg="#ffffff" src="/screens/scan.png" width="498" height="1012" alt="" /></div>
+            <div className="dl-phone dl-a"><PhoneFrame bg="#ffffff" src="/screens/qr.png" width="720" height="1455" alt="" /></div>
+            <div className="dl-phone dl-b"><PhoneFrame bg="#ffffff" src="/screens/scan.png" width="720" height="1455" alt="" /></div>
           </div>
         </section>
 

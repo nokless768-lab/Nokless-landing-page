@@ -4,9 +4,9 @@ import Reveal from './Reveal.jsx'
 // Three steps, each with the real screen it happens on.
 // Keeps id="why-nokless" because the nav, footer and hero button already link to it.
 const steps = [
-  { src: '/screens/qr.png', w: 498, h: 1012, alt: 'A permanent Nokless QR code for a home', title: 'Put up your code', body: 'Every home, gate or office gets one permanent Nokless QR. Print it and stick it on the gate. That is the whole setup.' },
-  { src: '/screens/scan.png', w: 498, h: 1012, alt: 'A visitor scanning the Nokless QR code', title: 'They scan, you get the request', body: 'A visitor scans the code and asks to come in. The request reaches your phone straight away, with who it is and when.' },
-  { src: '/screens/checkins.png', w: 498, h: 1012, alt: 'A check-in request waiting for approval', title: 'You say yes or no', body: 'Let them in or turn them away. Every visit is logged, so you always know who came and who left.' },
+  { src: '/screens/qr.png', w: 720, h: 1455, alt: 'A permanent Nokless QR code for a home', title: 'Put up your code', body: 'Every home, gate or office gets one permanent Nokless QR. Print it and stick it on the gate. That is the whole setup.' },
+  { src: '/screens/scan.png', w: 720, h: 1455, alt: 'A visitor scanning the Nokless QR code', title: 'They scan, you get the request', body: 'A visitor scans the code and asks to come in. The request reaches your phone straight away, with who it is and when.' },
+  { src: '/screens/home.jpg', w: 720, h: 1455, alt: 'The Nokless home screen where you approve or decline visitors', title: 'You say yes or no', body: 'Let them in or turn them away. Every visit is logged, so you always know who came and who left.' },
 ]
 
 export default function HowItWorks() {

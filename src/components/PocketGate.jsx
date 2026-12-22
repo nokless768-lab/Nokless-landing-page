@@ -26,7 +26,7 @@ export default function PocketGate() {
           <span className="pocket-ring r1" aria-hidden="true" />
           <span className="pocket-ring r2" aria-hidden="true" />
           <div className="pocket-phone">
-            <PhoneFrame bg="#5b4ee8" src="/screens/wallet.png" width="498" height="1012" alt="The Nokless app with the red emergency button always in reach" />
+            <PhoneFrame bg="#5b4ee8" src="/screens/wallet.png" width="720" height="1455" alt="The Nokless app with the red emergency button always in reach" />
           </div>
           <ul className="pocket-people">
             {people.map((p) => (

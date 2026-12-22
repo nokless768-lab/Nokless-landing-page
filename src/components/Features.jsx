@@ -62,7 +62,7 @@ export default function Features() {
             </div>
 
             <div className="feat-phone">
-              <PhoneFrame bg="#ffffff" src="/screens/home.png" width="376" height="1020" alt="The Nokless home screen with invites, calls and emergency" />
+              <PhoneFrame bg="#ffffff" src="/screens/home.jpg" width="720" height="1455" alt="The Nokless home screen with invites, calls and emergency" />
             </div>
 
             <div className="feat-right">

@@ -24,8 +24,8 @@ export default function Beyond() {
 
         <Reveal className="beyond-stage" delay={0.1}>
           <div className="beyond-glow" aria-hidden="true" />
-          <div className="beyond-phone bp-a"><PhoneFrame bg="#ffffff" src="/screens/services.png" width="398" height="1012" alt="Nokless services: find plumbers, tutors, hair dressers and more" /></div>
-          <div className="beyond-phone bp-b"><PhoneFrame bg="#5b4ee8" src="/screens/wallet.png" width="498" height="1012" alt="The Nokless wallet with tokens and the emergency button" /></div>
+          <div className="beyond-phone bp-a"><PhoneFrame bg="#ffffff" src="/screens/services.jpg" width="720" height="1455" alt="Nokless services: find plumbers, tutors, hair dressers and more" /></div>
+          <div className="beyond-phone bp-b"><PhoneFrame bg="#5b4ee8" src="/screens/wallet.png" width="720" height="1455" alt="The Nokless wallet with tokens and the emergency button" /></div>
         </Reveal>
         </div>
       </div>
