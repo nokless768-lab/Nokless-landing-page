@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.nokless.app",
+      "sha256_cert_fingerprints": [
+        "EE:21:3D:79:ED:E8:21:51:59:7B:65:3A:E5:CB:58:42:73:B3:59:82:C3:20:58:6C:64:94:49:91:D1:5D:F0:B0"
+      ]
+    }
+  }
+]

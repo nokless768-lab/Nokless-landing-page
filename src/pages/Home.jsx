@@ -102,7 +102,7 @@ export default function Home() {
                   <label htmlFor="email">Your email address</label>
                   <div>
                     <input id="email" type="email" required placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} />
-                    <button type="submit" className="button button-primary" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Subscribe'}</button>
+                    <button type="submit" className="button button-primary" disabled={status === 'sending'}>{status === 'sending' ? 'Subscribing…' : 'Subscribe'}</button>
                   </div>
                   {status === 'error' && <p className="form-error" role="alert">We could not add you just now. Please try again soon or email info@nokless.com.</p>}
                   <small>By subscribing, you agree to receive occasional Nokless updates.</small>

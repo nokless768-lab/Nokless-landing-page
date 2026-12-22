@@ -10,6 +10,7 @@ import BlogPost from './pages/BlogPost.jsx'
 import AuthLayout from './pages/AuthLayout.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import ForgotPassword from './pages/ForgotPassword.jsx'
+import Invite from './pages/Invite.jsx'
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
         <Route path="/login" element={<AuthLayout mode="login" />} />
         <Route path="/register" element={<AuthLayout mode="register" />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/invite/:id" element={<Invite />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
