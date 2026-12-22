@@ -23,15 +23,13 @@ export default function Home() {
   useRevealAll()
 
   const [status, setStatus] = useState('idle')
-  // The address is posted to the Nokless API. Set VITE_NEWSLETTER_URL at build
-  // time to the live endpoint. Until it exists the form says so honestly,
-  // rather than pretending the address was saved.
+  // The address is posted to the Nokless API, which saves it and sends the
+  // emails. VITE_NEWSLETTER_URL can point the build at another environment.
   async function handleNewsletter(event) {
     event.preventDefault()
     const value = email.trim()
-    const url = import.meta.env.VITE_NEWSLETTER_URL
+    const url = import.meta.env.VITE_NEWSLETTER_URL || 'https://nokless-application-backend.vercel.app/api/newsletter/subscribe'
     if (!value) return
-    if (!url) { setStatus('error'); return }
     setStatus('sending')
     try {
       const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: value, source: 'landing-page' }) })
